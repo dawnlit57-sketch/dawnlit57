@@ -202,6 +202,8 @@ form.contact input:focus, form.contact select:focus, form.contact textarea:focus
 form.contact textarea { min-height: 140px; resize: vertical; }
 form.contact .btn { align-self: flex-start; border: none; cursor: pointer; font-family: inherit; }
 .hp { display: none; }
+.form-msg { font-size: .9rem; color: var(--accent); min-height: 1.4em; }
+form.contact .btn:disabled { opacity: .6; cursor: wait; }
 
 /* 頁尾 */
 .footer { padding: 36px clamp(22px, 7vw, 120px); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: .85rem; color: var(--soft); }
