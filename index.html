@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>卯點 Dawnlit｜在每日黎明之際，找到一個小小的錨點</title>
+  <meta name="description" content="卯點 Dawnlit，一個關於自我探索、生活支撐與創意實驗的空間。一點點，就夠了。">
+  <!-- 社群分享預覽：分享圖做好後放在 assets/og.jpg（1200×630） -->
+  <meta property="og:title" content="卯點 Dawnlit">
+  <meta property="og:description" content="在每日黎明之際，找到一個小小的錨點。">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+  <div class="page">
+
+    <nav class="nav">
+      <a class="brand" href="./">卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></a>
+      <div class="nav-links">
+        <a href="lab/">創意實驗</a>
+        <a href="contact/">與我聯繫</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+      <div class="sun" aria-hidden="true"></div>
+      <p class="hero-time">05:00 — 07:00</p>
+      <h1>卯點<span class="wm" aria-label="Dawnlit">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></h1>
+      <p class="hero-slogan">在每日黎明之際，<br>找到一個小小的錨點。</p>
+      <div class="hero-actions">
+        <a class="btn light" href="lab/">看看創意實驗 →</a>
+        <a class="btn ghost" href="#about">關於卯點</a>
+      </div>
+      <span class="scroll-hint" aria-hidden="true">SCROLL</span>
+    </header>
+
+    <section class="section" id="about">
+      <div class="reveal">
+        <p class="label">ABOUT</p>
+        <h2>不必有所有答案，<br>也不必時時堅強。</h2>
+        <div class="prose">
+          <p>卯點，是黎明的那個點。<br>在一天即將展開、萬物甦醒的時刻，新的可能正要發生。</p>
+          <p>「卯點」音近似「錨點」。<br>當我們在生活中漂流、迷惘，或暫時失去方向時，一個小小的支點，或許就足以讓人重新穩定下來。</p>
+          <p>現在的我們，不一定能解決所有問題，也不需要給出宏大的答案。<br>有時候只需要一點靈感、一點陪伴、一點好奇心，或一個重新出發的理由。</p>
+          <p class="quote">卯點相信：不必一次改變全部，從一點點開始就好。</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="label" style="margin-top:72px">PERSONALITY</p>
+        <div class="traits" style="margin-top:8px">
+          <div class="trait"><div class="k">真實<small>REAL</small></div><p>不假裝完美，容許狼狽與矛盾。</p></div>
+          <div class="trait"><div class="k">探索<small>EXPLORE</small></div><p>不急著有答案，保留好奇與嘗試。</p></div>
+          <div class="trait"><div class="k">承接<small>SUPPORT</small></div><p>提供微小的支撐。</p></div>
+          <div class="trait"><div class="k">自主<small>AGENCY</small></div><p>不替別人決定，幫助人找回自己的選擇。</p></div>
+          <div class="trait"><div class="k">玩心<small>PLAYFULNESS</small></div><p>即使生活不容易，仍保留一點樂趣。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="head-row reveal">
+        <div>
+          <p class="label">CREATIVE LAB</p>
+          <h2>創意實驗</h2>
+        </div>
+      </div>
+      <div class="grid reveal">
+        <article class="card" data-cat="connect">
+          <div class="thumb manual"></div>
+          <div class="card-body">
+            <span class="tag">與人連結</span>
+            <h3>人類使用說明書</h3>
+            <p>把星盤、八字、人類圖放在一起看，看看自己，也看看你和身邊的人怎麼相處。</p>
+            <div class="card-actions"><a class="btn" href="human-manual/">開始</a><a class="feedback" href="contact/?about=人類使用說明書#form">回饋與問題回報</a></div>
+          </div>
+        </article>
+        <article class="card" data-cat="calm">
+          <div class="thumb sea"></div>
+          <div class="card-body">
+            <span class="tag">冥想</span>
+            <h3>看海</h3>
+            <p>什麼都不用做，看一會兒海。也可以開著小船出海，看日出日落。</p>
+            <div class="card-actions"><a class="btn" href="sea/">開始</a><a class="feedback" href="contact/?about=看海#form">回饋與問題回報</a></div>
+          </div>
+        </article>
+        <article class="card" data-cat="game">
+          <div class="thumb bubble"></div>
+          <div class="card-body">
+            <span class="tag">小遊戲</span>
+            <h3>啵啵泡泡</h3>
+            <p>瞄準、發射，讓同色的泡泡一起啵掉。</p>
+            <div class="card-actions"><a class="btn" href="bubble/">開始</a><a class="feedback" href="contact/?about=啵啵泡泡#form">回饋與問題回報</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="more reveal"><a class="btn ghost" href="lab/">全部看看 →</a></div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></span>
+      <a href="https://www.instagram.com/dawnlit57/" target="_blank" rel="noopener">Instagram @dawnlit57</a>
+    </footer>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>與我聯繫｜卯點 Dawnlit</title>
+  <meta name="description" content="想聊聊、有回饋，或發現哪裡怪怪的，都歡迎留言給卯點。">
+  <meta property="og:title" content="與我聯繫｜卯點 Dawnlit">
+  <meta property="og:image" content="../assets/og.jpg">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <nav class="nav">
+      <a class="brand" href="../">卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></a>
+      <div class="nav-links">
+        <a href="../lab/">創意實驗</a>
+        <a href="./" class="active">與我聯繫</a>
+      </div>
+    </nav>
+
+    <header class="page-head">
+      <svg class="stars" aria-hidden="true"></svg>
+      <p class="label">CONTACT</p>
+      <h1>與我聯繫</h1>
+      <p>想聊聊、玩完有想法，或發現哪裡怪怪的，都歡迎告訴我。每一則我都會看。</p>
+    </header>
+
+    <main class="page-body">
+      <div class="contact-grid">
+        <div class="contact-links reveal">
+          <a class="contact-link" href="https://www.instagram.com/dawnlit57/" target="_blank" rel="noopener">
+            <span><span class="k">INSTAGRAM</span><br><span class="v">@dawnlit57</span></span><span>→</span>
+          </a>
+          <!-- 品牌信箱 -->
+          <a class="contact-link" href="mailto:dawnlit57@gmail.com">
+            <span><span class="k">EMAIL</span><br><span class="v">dawnlit57@gmail.com</span></span><span>→</span>
+          </a>
+        </div>
+
+        <!-- Netlify 表單：上線後到 Netlify 後台 Forms 開啟 form detection，留言就會收到 -->
+        <form class="contact reveal" id="form" name="contact" method="POST" action="thanks/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hp"><label>請勿填寫 <input name="bot-field"></label></p>
+          <label>想聊的是
+            <select name="about" id="about">
+              <option>一般聯繫</option>
+              <option>人類使用說明書</option>
+              <option>星夜塔羅</option>
+              <option>看海</option>
+              <option>遠方的樹</option>
+              <option>啵啵泡泡</option>
+              <option>Claude Motion Lab</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <label>類型
+            <select name="type">
+              <option>想法與回饋</option>
+              <option>問題回報（哪裡壞掉了）</option>
+              <option>合作邀請</option>
+              <option>只是想打個招呼</option>
+            </select>
+          </label>
+          <label>怎麼稱呼你（可不填）
+            <input type="text" name="name" autocomplete="name">
+          </label>
+          <label>Email（想收到回覆再填）
+            <input type="email" name="email" autocomplete="email">
+          </label>
+          <label>想說的話
+            <textarea name="message" required placeholder="哪裡好玩、哪裡看不懂、在什麼手機上壞掉了，都可以寫。"></textarea>
+          </label>
+          <button class="btn" type="submit">送出</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></span>
+      <a href="https://www.instagram.com/dawnlit57/" target="_blank" rel="noopener">Instagram @dawnlit57</a>
+    </footer>
+  </div>
+
+  <script src="../assets/site.js"></script>
+  <script>
+    // 從作品卡片點「回饋」進來時，自動選好是哪個作品
+    const about = new URLSearchParams(location.search).get("about");
+    if (about) {
+      const sel = document.getElementById("about");
+      [...sel.options].forEach((o) => { if (o.text === about) sel.value = o.text; });
+    }
+  </script>
+</body>
+</html>
