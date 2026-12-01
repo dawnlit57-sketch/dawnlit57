@@ -242,3 +242,9 @@ form.contact .btn:disabled { opacity: .6; cursor: wait; }
 @media (max-width: 560px) {
   .brand .wm { display: none; }
 }
+
+/* 品牌標誌 */
+.mark { height: 1.5em; width: auto; flex: none; align-self: center; fill: currentColor; }
+.mark .mk-dot { fill: var(--dot); }
+.brand { align-items: center; gap: 10px; }
+.brand .mark { height: 1.9em; margin-right: -2px; }

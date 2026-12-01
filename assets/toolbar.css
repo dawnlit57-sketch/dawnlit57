@@ -41,3 +41,8 @@
 .dl-foot.has-nav { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 /* 全螢幕場景：底部有操作面板，版權放進頂部品牌列 */
 .dl-bar .dl-c { font-size: 11px; opacity: .7; margin-right: 2px; letter-spacing: .06em; }
+
+/* 品牌標誌 */
+.dl-bar .mark { height: 24px; width: auto; flex: none; align-self: center; fill: currentColor; }
+.dl-bar .mark .mk-dot { fill: #F6C453; }
+.dl-bar .dl-brand { align-items: center; gap: 8px; }
