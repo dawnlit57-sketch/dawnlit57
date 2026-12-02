@@ -176,6 +176,26 @@ nav a{font-size:14.5px}
 .tour-in .tour-note{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0}
 .linkbtn{border:0;background:none;color:var(--lilac);text-decoration:underline;font-size:12.5px;padding:2px 4px}
 @media (prefers-reduced-motion:no-preference){.tour-in{animation:pop .35s ease-out}}
+.ref{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--lilac);text-decoration-thickness:1.5px;text-underline-offset:3px;line-height:inherit;letter-spacing:inherit}
+.ref:hover{color:var(--lilac)}
+.sheet{position:fixed;inset:0;z-index:35;background:rgba(27,30,49,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--paper);width:100%;max-width:560px;max-height:82vh;border-radius:24px 24px 0 0;border-top:1.5px solid var(--lilac);display:flex;flex-direction:column;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.sheet-in:focus{outline:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:0 18px 8px}
+.sheet-head b{font-weight:400;font-size:18px;color:var(--lilac)}
+.sheet-x{border:0;background:var(--bg);border-radius:50%;width:32px;height:32px;font-size:15px;color:var(--muted)}
+.sheet-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 18px 8px;scrollbar-width:none;flex:none}
+.sheet-tabs::-webkit-scrollbar{display:none}
+.sheet-tabs button{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:3px 12px;font-size:13.5px;color:var(--muted)}
+.sheet-tabs button.on{border-color:var(--lilac);background:var(--lilac-soft);color:var(--ink)}
+.sheet-tabs.facets button{font-size:12.5px;padding:2px 10px}
+.sheet-body{overflow-y:auto;padding:4px 18px 12px;overscroll-behavior:contain}
+.sitem{padding:10px 0;border-top:1px solid var(--line)}.sitem:first-child{border-top:0}
+.sitem b{font-weight:400;font-size:16px}.sitem p{margin:3px 0 0;font-size:14.5px}
+.sitem.sel{background:var(--lilac-soft);border-radius:14px;padding:10px 12px;margin:4px -12px;border-top-color:transparent}
+.sitem.sel+.sitem{border-top-color:transparent}
+.fl{display:inline-block;min-width:4.5em;font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.sheet-in{animation:sheetup .25s ease-out}@keyframes sheetup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}}
 .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
 @media (prefers-reduced-motion:no-preference){.note{animation:pop .5s ease-out}@keyframes pop{from{transform:translateY(8px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
 </style>
@@ -623,20 +643,72 @@ function vGua(){const last=S.gua[0];
    ${S.gua.length>1?`<section class="card"><h2>之前問過的</h2>${S.gua.slice(1,12).map(g=>guaCard(g,false)).join('')}<div class="gbtns"><button class="ghost small" data-guadel>清空紀錄</button></div></section>`:''}
    <p class="muted small pad">卦象只是換個角度看事情，決定還是在你自己手上。</p>`;}
 function numSection(p){const n=numer(p);const I=NUM_INFO[n.life];const Y=+tw().slice(0,4);
-  const grid=[[3,6,9],[2,5,8],[1,4,7]].map(r=>r.map(k=>`<div class="${n.cnt[k]?'on':''}"><b>${k}</b><small>${'●'.repeat(n.cnt[k])||'空缺'}</small></div>`).join('')).join('');
+  const grid=[[3,6,9],[2,5,8],[1,4,7]].map(r=>r.map(k=>`<div class="${n.cnt[k]?'on':''}"><b>${RF('num',k,k)}</b><small>${'●'.repeat(n.cnt[k])||'空缺'}</small></div>`).join('')).join('');
   return `<details class="card dsec"><summary><b>靈數</b><small>生命數 ${n.life}（${I.name}），天賦數 ${n.sum}，生日數 ${n.bday}</small></summary>
-   <h4>生命數 ${n.life}：${I.name}</h4><p>${I.core}。</p><p class="small">人生課題：${I.lesson}。</p>
+   <h4>${RF('num',n.life,'生命數 '+n.life)}：${I.name}</h4><p>${I.core}。</p><p class="small">人生課題：${I.lesson}。</p>
    <h4>天賦數 ${n.sum}</h4><p>${n.tal.filter(Boolean).map(d=>d+' 的'+NUM_INFO[d].name+'特質').join('，加上 ')}，是你天生帶著的工具。</p>
-   <h4>生日數 ${n.bday}</h4><p>${NUM_INFO[n.bday].look}，${NUM_INFO[n.bday].core}。</p>
+   <h4>${RF('num',n.bday,'生日數 '+n.bday)}</h4><p>${NUM_INFO[n.bday].look}，${NUM_INFO[n.bday].core}。</p>
    <h4>九宮格</h4><div class="ngrid">${grid}</div><p class="small muted">把生日的每個數字、天賦數、生命數放進格子，0 不算。這是台灣常見的算法，不同老師會有些差異。</p>
-   <h4>連線</h4>${n.lines.length?n.lines.map(l=>`<div class="line good"><span class="dot"></span><div><small>${l[0].join('-')}</small>${l[1]}：${l[2]}</div></div>`).join(''):'<p class="muted">沒有完整的連線，代表能量比較分散，各方面都要慢慢練。</p>'}
-   <h4>空缺數字</h4>${n.missing.length?n.missing.map(k=>`<div class="line bad"><span class="dot"></span><div><small>缺 ${k}</small>${NUM_MISS[k]}</div></div>`).join(''):'<p class="muted">1 到 9 都有，算很平均。</p>'}
-   <h4>流年</h4><p>${Y} 年是流年 ${n.py(Y)}「${PY_INFO[n.py(Y)][0]}」：${PY_INFO[n.py(Y)][1]}。</p><p class="small">${Y+1} 年是流年 ${n.py(Y+1)}「${PY_INFO[n.py(Y+1)][0]}」：${PY_INFO[n.py(Y+1)][1]}。</p></details>`;}
+   <h4>連線</h4>${n.lines.length?n.lines.map(l=>`<div class="line good"><span class="dot"></span><div><small>${l[0].join('-')}</small>${RF('line',l[1],l[1])}：${l[2]}</div></div>`).join(''):'<p class="muted">沒有完整的連線，代表能量比較分散，各方面都要慢慢練。</p>'}
+   <h4>空缺數字</h4>${n.missing.length?n.missing.map(k=>`<div class="line bad"><span class="dot"></span><div><small>缺 ${RF('num',k,k)}</small>${NUM_MISS[k]}</div></div>`).join(''):'<p class="muted">1 到 9 都有，算很平均。</p>'}
+   <h4>${RF('py',n.py(Y),'流年')}</h4><p>${Y} 年是流年 ${n.py(Y)}「${PY_INFO[n.py(Y)][0]}」：${PY_INFO[n.py(Y)][1]}。</p><p class="small">${Y+1} 年是流年 ${n.py(Y+1)}「${PY_INFO[n.py(Y+1)][0]}」：${PY_INFO[n.py(Y+1)][1]}。</p></details>`;}
 function almanacCard(p){const lu=lunarOf(day),hl=huangli(day),jq=jieqiInfo(day);const yb=MX.bazi(p).year.b;const n=numer(p),pd=n.pd(day);
   return `<section class="card"><h2>傳統黃曆</h2><p class="lunar">農曆 ${lu.text}</p><p class="small muted">${jq}</p>
    <div class="yiji"><div class="yi"><b>宜</b>${hl.yi}</div><div class="ji"><b>忌</b>${hl.ji}</div></div>
    <p class="why">今天是「${hl.name}日」，${hl.t}。沖${ZODIAC[hl.ch]}、煞${hl.sha}。${hl.ch===yb?'<b class="warn">今天沖到'+esc(p.name)+'的生肖'+ZODIAC[yb]+'，重要的事可以緩一緩。</b>':''}</p>
    <p class="why">靈數流日 ${pd}「${PY_INFO[pd][0]}」，${esc(p.name)}今年是流年 ${n.py(+day.slice(0,4))}「${PY_INFO[n.py(+day.slice(0,4))][0]}」。</p></section>`;}
+
+// ---------- 小辭典
+const TG_ORDER=['比肩','劫財','食神','傷官','偏財','正財','七殺','正官','偏印','正印'];
+const TG_DESC={比肩:'自我、朋友、同伴。獨立有主見，靠自己最安心',劫財:'競爭者、合作夥伴。行動力強，但容易衝動花錢',食神:'溫和的才華與享受。會生活、愛美食，表達自然',傷官:'鋒利的才華。創新、愛挑戰規則，嘴巴也比較利',偏財:'機會財與人脈。慷慨大方，擅長抓機會',正財:'穩定的收入與務實。重視責任，按部就班累積',七殺:'壓力與挑戰。有魄力，越被逼越能爆發',正官:'規範、名譽與自律。守規矩，重視被認可',偏印:'獨特的想法與直覺。喜歡冷門學問，需要獨處',正印:'學習、支持與被照顧。有貴人緣，吸收力強'};
+const GRP_TG={比劫:'比肩',食傷:'食神',財:'偏財',官殺:'七殺',印:'偏印'};
+const PLANET_DESC={sun:'核心自我與人生方向，你想成為什麼樣的人',moon:'情緒需求與安全感，私底下真正的你',mercury:'思考、說話與學習的方式',venus:'喜好、美感，以及愛人與被愛的方式',mars:'行動力、慾望，也是你生氣的方式',jupiter:'容易被幸運眷顧、越做越大的領域',saturn:'責任、限制與長期功課，越晚越強',uranus:'突破與改變，同年出生的人都差不多（世代星）',neptune:'夢想、靈感與迷惘（世代星）',pluto:'深層的蛻變與力量（世代星）',asc:'第一印象與外在形象，別人第一眼看到的你',mc:'事業方向與社會形象，你想被看見的樣子'};
+const PLANET_LBL={sun:'太陽',moon:'月亮',mercury:'水星',venus:'金星',mars:'火星',jupiter:'木星',saturn:'土星',uranus:'天王星',neptune:'海王星',pluto:'冥王星',asc:'上升',mc:'天頂'};
+const FACETS=[['core','核心性格'],['need','情緒需求'],['talk','溝通'],['love','愛的方式'],['act','做事方式'],['look','第一印象']];
+const HD_STRAT={生產者:'等待回應',顯示生產者:'等待回應，回應後告知',投射者:'等待邀請',顯示者:'行動前告知',反映者:'等待一個月亮週期'};
+const PROFILES=['1/3','1/4','2/4','2/5','3/5','3/6','4/6','4/1','5/1','5/2','6/2','6/3'];
+const CH_DESC={'1-8':'用自己獨特的方式表達，成為別人的榜樣','2-14':'有方向感，也有持續前進的動力和資源','3-60':'在限制中帶來創新，能量時有時無','4-63':'對事情起疑、找答案，擅長邏輯推理','5-15':'有自己的生活節奏，順著自然的流動','6-59':'很能和人建立親密連結','7-31':'天生的帶領位置，能指出方向','9-52':'能長時間專注在細節上','10-20':'活在當下，忠於自己','10-34':'跟隨自己的信念，用行動活出自己','10-57':'有直覺的生存智慧，懂得保護自己','11-56':'喜歡收集想法和故事，很會說故事','12-22':'情緒化的表達，很有魅力但看心情','13-33':'擅長傾聽、記住別人的故事，事後反思','16-48':'透過反覆練習，把才華練到深度','17-62':'擅長整理意見、把細節說清楚','18-58':'想把事情改到更好，眼光挑剔','19-49':'對需求很敏感，重視歸屬感和原則','20-34':'忙碌、行動力強，想到就做','20-57':'直覺敏銳，當下就能察覺','21-45':'想掌握資源，適合管理與經營','23-43':'有獨特見解，能把複雜的事講簡單，但要挑對時機說','24-61':'腦袋常在想神秘的問題，追求頓悟','25-51':'有勇氣冒險，敢當第一個','26-44':'很會推銷，也很會記取過去的教訓','27-50':'照顧與守護，重視價值和責任','28-38':'為有意義的事奮鬥，越挫越勇','29-46':'答應了就全心投入，在過程中發現意義','30-41':'對新體驗充滿渴望，想像力豐富','32-54':'有企圖心，想往上爬，懂得把握機會','34-57':'直覺加上行動力，危機時反應很快','35-36':'渴望新經驗，靠經歷累積智慧','37-40':'重視家人和群體之間的照顧與約定','39-55':'情緒豐富有起伏，靈感跟著情緒來','42-53':'擅長開始一件事，也擅長把它完成','47-64':'腦中有很多畫面，能從混亂中整理出意義'};
+const DICT_TOPICS=[['sign','星座'],['planet','行星'],['house','宮位'],['dm','日主'],['tg','十神'],['num','靈數'],['line','連線'],['py','流年'],['type','人類圖類型'],['auth','權威'],['profile','人生角色'],['def','分人'],['center','九大中心'],['channel','通道']];
+function RF(t,k,label){return `<button type="button" class="ref" data-ref="${t}|${k}">${label}</button>`;}
+function linkSrc(src){let m;const FM={太陽:'core',月亮:'need',水星:'talk',金星:'love',火星:'act',上升:'look'};
+  if((m=src.match(/^(太陽|月亮|水星|金星|火星|上升)(.+?)座$/))){const i=MX.SIGNS.indexOf(m[2]);if(i>=0)return RF('sign',i+':'+FM[m[1]],src);}
+  if((m=src.match(/^日主(.)/))){const i=MX.STEMS.indexOf(m[1]);if(i>=0)return RF('dm',i,src);}
+  if(HD_TYPE[src])return RF('type',src,src);if(HD_AUTH[src])return RF('auth',src,src);
+  if((m=src.match(/^人生角色 (\d\/\d)$/)))return RF('profile',m[1],src);
+  if((m=src.match(/^(生命數|生日數) (\d)$/)))return RF('num',m[2],src);
+  if(src.startsWith('情緒中心'))return RF('center','sp',src);if(src.startsWith('根部'))return RF('center','root',src);
+  if((m=src.match(/^(比劫|食傷|財|官殺|印)最旺$/)))return RF('tg',GRP_TG[m[1]],src);
+  return src;}
+function dictItems(t,facet){
+  if(t==='sign')return MX.SIGNS.map((s,i)=>({key:i,title:s+'座',sub:EL_NAMES[SIGN_INFO[i].el]+'、'+['開創','固定','變動'][SIGN_INFO[i].md],body:SIGN_INFO[i][facet],all:FACETS.map(([f,n])=>[n,SIGN_INFO[i][f]])}));
+  if(t==='planet')return Object.keys(PLANET_DESC).map(k=>({key:k,title:PLANET_LBL[k],body:PLANET_DESC[k]}));
+  if(t==='house')return HOUSE_MEAN.map((h,i)=>i?{key:i,title:'第 '+i+' 宮',body:h}:null).filter(Boolean);
+  if(t==='dm')return MX.STEMS.split('').map((s,i)=>({key:i,title:s+WX[Math.floor(i/2)],sub:(i%2?'陰':'陽')+WX[Math.floor(i/2)],body:DM_INFO[i]}));
+  if(t==='tg')return TG_ORDER.map(g=>({key:g,title:g,body:TG_DESC[g]}));
+  if(t==='num')return [1,2,3,4,5,6,7,8,9].map(n=>({key:n,title:n+' '+NUM_INFO[n].name,sub:'人生課題：'+NUM_INFO[n].lesson,body:NUM_INFO[n].core+'。缺 '+n+' 的人：'+NUM_MISS[n]+'。'}));
+  if(t==='line')return NUM_LINES.map(l=>({key:l[1],title:l[1],sub:l[0].join('-'),body:l[2]}));
+  if(t==='py')return [1,2,3,4,5,6,7,8,9].map(n=>({key:n,title:'流年 '+n+'「'+PY_INFO[n][0]+'」',body:PY_INFO[n][1]}));
+  if(t==='type')return Object.keys(HD_TYPE).map(k=>({key:k,title:k,sub:'策略：'+HD_STRAT[k]+'，對的感覺是「'+HD_SIG[k][0]+'」，不對時會「'+HD_SIG[k][1]+'」',body:HD_TYPE[k].t+'。'+HD_TYPE[k].tip}));
+  if(t==='auth')return Object.keys(HD_AUTH).map(k=>({key:k,title:k,body:HD_AUTH[k].t}));
+  if(t==='profile')return PROFILES.map(p=>{const [a,b]=p.split('/').map(Number);return {key:p,title:p+' '+LINES[a][0]+'／'+LINES[b][0],body:LINES[a][1]+'；'+LINES[b][1]+'。'};});
+  if(t==='def')return [{key:0,title:'無定義',body:'所有中心都開放，只有反映者會這樣，像一面鏡子反映環境。'}].concat([1,2,3,4].map(i=>({key:i,title:['','一分人','二分人','三分人','四分人'][i],body:DEF_TXT[i].split('：')[1]})));
+  if(t==='center')return Object.keys(CENTER_NAME).map(k=>({key:k,title:CENTER_NAME[k],sub:'管的是'+CENTER_MEAN[k],body:'有定義：'+CENTER_TXT[k][0]+'。開放：'+CENTER_TXT[k][1]+'。'}));
+  if(t==='channel')return MX.CH.map(([a,b])=>{const k=a+'-'+b;return {key:k,title:k+' '+CH_NAME[k],sub:CENTER_NAME[MX.centerOf(a)]+' ↔ '+CENTER_NAME[MX.centerOf(b)],body:CH_DESC[k]};});
+  return [];}
+let DICT={t:'sign',k:'',f:'core'};
+function drawDict(){const o=document.getElementById('sheet');if(!o)return;const {t,k,f}=DICT;const items=dictItems(t,f);
+  o.innerHTML=`<div class="sheet-in" role="dialog" aria-modal="true" aria-label="小辭典" tabindex="-1"><div class="sheet-head"><b>小辭典</b><button class="sheet-x" data-sheet-close aria-label="關閉">✕</button></div>
+   <div class="sheet-tabs">${DICT_TOPICS.map(([id,n])=>`<button data-ref="${id}|" class="${id===t?'on':''}" aria-pressed="${id===t}">${n}</button>`).join('')}</div>
+   ${t==='sign'?`<div class="sheet-tabs facets">${FACETS.map(([id,n])=>`<button data-facet="${id}" class="${id===f?'on':''}" aria-pressed="${id===f}">${n}</button>`).join('')}</div>`:''}
+   <div class="sheet-body">${items.map(it=>{const sel=String(it.key)===String(k);return `<div class="sitem${sel?' sel':''}"><b>${it.title}</b>${it.sub?`<small>${it.sub}</small>`:''}${sel&&it.all?it.all.map(([n,v])=>`<p><span class="fl">${n}</span>${v}</p>`).join(''):`<p>${it.body}</p>`}</div>`;}).join('')}</div></div>`;
+  o.querySelectorAll('.sheet-tabs').forEach(row=>{const on=row.querySelector('button.on');if(on)row.scrollLeft=on.offsetLeft-row.offsetWidth/2+on.offsetWidth/2;});const s=o.querySelector('.sitem.sel');if(s)s.scrollIntoView({block:'center'});else o.querySelector('.sheet-body').scrollTop=0;o.querySelector('.sheet-in').focus({preventScroll:true});}
+function openDict(t,k){let f=DICT.f;let key=k;if(t==='sign'&&String(k).includes(':')){const [i,fa]=String(k).split(':');key=i;f=fa;}
+  DICT={t,k:key,f};let o=document.getElementById('sheet');if(!o){o=document.createElement('div');o.id='sheet';o.className='sheet';document.body.appendChild(o);document.body.style.overflow='hidden';}drawDict();}
+function closeDict(){const o=document.getElementById('sheet');if(o)o.remove();document.body.style.overflow='';}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sheet-close]')){closeDict();return;}if(e.target.id==='sheet'){closeDict();return;}
+  const fb=e.target.closest('[data-facet]');if(fb&&document.getElementById('sheet')){DICT.f=fb.dataset.facet;drawDict();return;}
+  const r=e.target.closest('[data-ref]');if(!r)return;e.preventDefault();const i=r.dataset.ref.indexOf('|');openDict(r.dataset.ref.slice(0,i),r.dataset.ref.slice(i+1));});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet'))closeDict();});
 
 const KEY='mx-classroom-v1';
 const DEFAULT={people:[],me:null,sel:null,ma:null,mb:null};
@@ -690,8 +762,8 @@ function vManual(){const p=P(S.sel);if(!p)return empty();const m=manual(p);const
    ${m.top.length?`<p>四套系統交叉比對，最常被提到的是：</p><div class="tops">${m.top.map(t=>`<div class="top"><b>${t[0]}</b><small>${t[2].join('＋')}</small></div>`).join('')}</div>`:'<p>四套系統各說各話，這個人很難一句話說完。</p>'}
    ${same?'<p class="muted small">小發現：星盤和八字都用出生那一刻的季節來算，所以兩邊常會說出類似的話。這種重疊是「同源呼應」，跟三套都說一樣的「真共識」分量不同。</p>':''}</section>
   ${m.rows.map(r=>`<section class="card row"><div class="rowhead"><h3>${r.dim}</h3>${tagBadge(r)}</div>
-    ${r.cells.map(cl=>`<div class="cell${cl.tags.length?'':' quiet'}"><div class="sys s-${cl.sys}">${cl.sys}</div><div>${cl.src?`<small>${cl.src}</small>`:''}${cl.text}</div></div>`).join('')}</section>`).join('')}
-  <a class="btn wide center" href="#detail">看完整檔案</a>`;}
+    ${r.cells.map(cl=>`<div class="cell${cl.tags.length?'':' quiet'}"><div class="sys s-${cl.sys}">${cl.sys}</div><div>${cl.src?`<small>${linkSrc(cl.src)}</small>`:''}${cl.text}</div></div>`).join('')}</section>`).join('')}
+  <p class="muted small pad">有虛線的詞點一下可以看解釋。</p><a class="btn wide center" href="#detail">看完整檔案</a>`;}
 function vMatch(){if(S.people.length<2)return `<section class="card empty"><h2>需要兩位同學</h2><p>先到「同學」新增另一個人，才能對照相處說明書。</p><a class="btn" href="#people">去新增同學</a></section>`;
   const a=P(S.ma),b=P(S.mb);const opt=sel=>S.people.map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${esc(p.emoji+' '+p.name)}</option>`).join('');
   let body='';if(a&&b&&a.id!==b.id){const r=match(a,b,b.name);LASTM={a,b,r};const it=(l,cls)=>l.map(i=>`<div class="line ${cls}"><span class="dot"></span><div><small>${i.label}${i.name?'，'+i.name:''}</small>${i.text}</div></div>`).join('');
@@ -782,35 +854,35 @@ function vDetail(){const p=P(S.sel);if(!p)return empty();const c=chart(p),as=c.a
   const pill=[['時柱',bz.hour],['日柱',bz.day],['月柱',bz.month],['年柱',bz.year]];
   const bars=(arr,max)=>arr.map(([n,v,sub])=>`<div class="hbar"><span>${n}</span><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div><small>${sub}</small></div>`).join('');
   const sig=HD_SIG[hd.type];const gl=(arr,col)=>arr.map(a=>`<span class="gate ${col}">${a.planet} ${a.gate}.${a.line}</span>`).join('');
-  return chips()+`<p class="pad muted small">平常收著不用看，想深入時再打開。點標題展開。</p>
+  return chips()+`<p class="pad muted small">平常收著不用看，想深入時再打開。有虛線的詞點一下可以看解釋，也可以直接翻${RF('sign','','小辭典')}。</p>
   <details class="card dsec"><summary><b>星盤</b><small>太陽${MX.SIGNS[as.sun.sign]}、月亮${MX.SIGNS[as.moon.sign]}、上升${MX.SIGNS[as.asc.sign]}</small></summary>
-   <h4>每顆星在說什麼</h4>${keys.map(k=>{const x=as[k];return `<div class="pl"><div class="plh"><b>${x.name}</b><span>${MX.SIGNS[x.sign]} ${fmt(x)}${x.retro?' 逆行':''}${k==='asc'||k==='mc'?'':'，'+x.house+'宮'}</span></div><small>${PLANET_ROLE[k][0]}</small><p>${planetTxt(k)}</p></div>`;}).join('')}
+   <h4>每顆星在說什麼</h4>${keys.map(k=>{const x=as[k];return `<div class="pl"><div class="plh"><b>${RF('planet',k,x.name)}</b><span>${RF('sign',x.sign+':'+(PLANET_ROLE[k][1]||'core'),MX.SIGNS[x.sign])} ${fmt(x)}${x.retro?' 逆行':''}${k==='asc'||k==='mc'?'':'，'+RF('house',x.house,x.house+'宮')}</span></div><small>${PLANET_ROLE[k][0]}</small><p>${planetTxt(k)}</p></div>`;}).join('')}
    <h4>元素與模式</h4>${bars(EL_NAMES.map((n,i)=>[n,elc[i],elc[i]+' 顆']),Math.max(...elc))}${bars(['開創','固定','變動'].map((n,i)=>[n,mdc[i],mdc[i]+' 顆']),Math.max(...mdc))}
    <p class="small muted">統計太陽到土星加上升，共 8 個點。${EL_NAMES[elc.indexOf(Math.max(...elc))]}最多，${elc.includes(0)?'缺'+EL_NAMES[elc.indexOf(0)]+'，那種特質要靠後天練習或身邊的人補。':'四元素都有，算平均。'}</p>
    <h4>星盤內部的互動</h4>${nat.map(i=>`<div class="line ${i.kind}"><span class="dot"></span><div><small>${i.label}，差 ${i.orb.toFixed(1)}°</small>${i.text}</div></div>`).join('')||'<p class="muted">沒有特別緊密的相位。</p>'}
   </details>
   <details class="card dsec"><summary><b>八字</b><small>${bz.year.text} ${bz.month.text} ${bz.day.text} ${bz.hour.text}，日主${MX.STEMS[bz.dm]}${WX[Math.floor(bz.dm/2)]}</small></summary>
-   <div class="pillars big4">${pill.map(([n,g])=>`<div><small>${n==='日柱'?'日主':MX.tenGod(bz.dm,g.s)}</small><b>${g.text[0]}<br>${g.text[1]}</b><small class="hid">${BR_HIDDEN_[g.b].map(h=>MX.STEMS[h]+(n==='日柱'&&false?'':MX.tenGod(bz.dm,h))).join('<br>')}</small><small>${n}</small></div>`).join('')}</div>
+   <div class="pillars big4">${pill.map(([n,g])=>`<div><small>${n==='日柱'?RF('dm',bz.dm,'日主'):RF('tg',MX.tenGod(bz.dm,g.s),MX.tenGod(bz.dm,g.s))}</small><b>${g.text[0]}<br>${g.text[1]}</b><small class="hid">${BR_HIDDEN_[g.b].map(h=>MX.STEMS[h]+(n==='日柱'&&false?'':MX.tenGod(bz.dm,h))).join('<br>')}</small><small>${n}</small></div>`).join('')}</div>
    <p class="small muted">上排是天干的十神，下排小字是地支裡藏的天干。</p>
-   <p class="small">農曆生日：${lunarOf(p.date).text} ${MX.BRANCHES[bz.hour.b]}時</p><h4>日主</h4><p>${DM_INFO[bz.dm]}</p>
+   <p class="small">農曆生日：${lunarOf(p.date).text} ${MX.BRANCHES[bz.hour.b]}時</p><h4>日主 ${RF('dm',bz.dm,MX.STEMS[bz.dm]+WX[Math.floor(bz.dm/2)])}</h4><p>${DM_INFO[bz.dm]}</p>
    <h4>五行份量</h4>${bars(WX.map((w,i)=>[w,bz.el[i],bz.el[i].toFixed(1)]),elmax)}
    <p class="small">${WX[c.strongEl]}最多，${WX[c.weakEl]}最少：${WX_LOW[c.weakEl]}。</p>
-   <h4>十神分布</h4>${bars(Object.entries(c.gc).map(([g,v])=>[g,v,GROUP_LONG[g]]),gmax)}
+   <h4>十神分布</h4>${bars(Object.entries(c.gc).map(([g,v])=>[RF('tg',GRP_TG[g],g),v,GROUP_LONG[g]]),gmax)}
    <p class="small">最旺的是${c.topGroup}：${GROUPS[c.topGroup].t}。最弱的是${c.lowGroup}，${GROUP_LONG[c.lowGroup]}這塊比較需要刻意經營。</p>
-   ${(()=>{const L=luck(p);let h=`<h4>今年 ${L.yr.gz} 年</h4><p>對${esc(p.name)}來說是「${L.yr.tg}」${YEAR_TG[L.yr.tg]}${L.yr.br?'流年地支跟日支'+L.yr.br+'。':''}</p>`;
+   ${(()=>{const L=luck(p);let h=`<h4>今年 ${L.yr.gz} 年</h4><p>對${esc(p.name)}來說是「${RF('tg',L.yr.tg,L.yr.tg)}」${YEAR_TG[L.yr.tg]}${L.yr.br?'流年地支跟日支'+L.yr.br+'。':''}</p>`;
      if(L.need)return h+'<p class="small muted">到「同學」填上性別，就能算大運。</p>';
-     return h+`<h4>大運</h4><p class="small muted">${L.fwd?'順':'逆'}行，約 ${L.start} 歲起運，每十年換一步。</p><div class="luck">${L.list.map(l=>`<div class="${l.cur?'cur':''}"><b>${l.gz}</b><small>${Math.floor(l.from)}–${Math.floor(l.to)} 歲</small><small>${l.tg}</small></div>`).join('')}</div>${(()=>{const c=L.list.find(l=>l.cur);return c?`<p class="small">現在走 ${c.gz} 運（${c.tg}），${YEAR_TG[c.tg].replace('年：','的十年：')}</p>`:'';})()}`;})()}
+     return h+`<h4>大運</h4><p class="small muted">${L.fwd?'順':'逆'}行，約 ${L.start} 歲起運，每十年換一步。</p><div class="luck">${L.list.map(l=>`<div class="${l.cur?'cur':''}"><b>${l.gz}</b><small>${Math.floor(l.from)}–${Math.floor(l.to)} 歲</small><small>${RF('tg',l.tg,l.tg)}</small></div>`).join('')}</div>${(()=>{const c=L.list.find(l=>l.cur);return c?`<p class="small">現在走 ${c.gz} 運（${c.tg}），${YEAR_TG[c.tg].replace('年：','的十年：')}</p>`:'';})()}`;})()}
   </details>
   ${numSection(p)}
   <details class="card dsec"><summary><b>人類圖</b><small>${hd.type}，${hd.auth}，${hd.profile}</small></summary>
    <div class="hdtop">${bodygraph(hd)}<div class="hdfacts">
-    <div><small>類型</small>${hd.type}</div><div><small>策略</small>${hd.strategy}</div><div><small>內在權威</small>${hd.auth}</div><div><small>人生角色</small>${hd.profile}</div><div><small>對的感覺／不對的感覺</small>${sig[0]}／${sig[1]}</div></div></div>
+    <div><small>類型</small>${RF('type',hd.type,hd.type)}</div><div><small>策略</small>${hd.strategy}</div><div><small>內在權威</small>${RF('auth',hd.auth,hd.auth)}</div><div><small>人生角色</small>${RF('profile',hd.profile,hd.profile)}</div><div><small>對的感覺／不對的感覺</small>${sig[0]}／${sig[1]}</div></div></div>
    <p>${HD_TYPE[hd.type].t}。${HD_AUTH[hd.auth].t}。</p>
    <p class="small">當你常覺得「${sig[1]}」，通常是沒照策略走；覺得「${sig[0]}」，代表走在對的路上。</p>
-   <h4>人生角色 ${hd.profile}</h4><p>${(()=>{const [a,b]=hd.profile.split('/').map(Number);return LINES[a][0]+'：'+LINES[a][1]+'。'+LINES[b][0]+'：'+LINES[b][1]+'。';})()}</p>
-   <h4>定義</h4><p>${DEF_TXT[Math.min(hd.comps,4)]||'沒有定義中心。'}</p>
-   <h4>九大中心</h4>${Object.keys(CENTER_NAME).map(k=>`<div class="line ${def.has(k)?'good':'x'}"><span class="dot"></span><div><small>${CENTER_NAME[k]}，${def.has(k)?'有定義':'開放'}</small>${CENTER_TXT[k][def.has(k)?0:1]}</div></div>`).join('')}
-   <h4>通道</h4>${hd.chans.map(ch=>{const k=ch.join('-');return `<div class="line x"><span class="dot"></span><div><small>${k}，${CENTER_NAME[MX.centerOf(ch[0])]} ↔ ${CENTER_NAME[MX.centerOf(ch[1])]}</small>${CH_NAME[k]}通道</div></div>`;}).join('')}
+   <h4>人生角色 ${RF('profile',hd.profile,hd.profile)}</h4><p>${(()=>{const [a,b]=hd.profile.split('/').map(Number);return LINES[a][0]+'：'+LINES[a][1]+'。'+LINES[b][0]+'：'+LINES[b][1]+'。';})()}</p>
+   <h4>${RF('def',Math.min(hd.comps,4),'定義')}</h4><p>${DEF_TXT[Math.min(hd.comps,4)]||'沒有定義中心。'}</p>
+   <h4>九大中心</h4>${Object.keys(CENTER_NAME).map(k=>`<div class="line ${def.has(k)?'good':'x'}"><span class="dot"></span><div><small>${RF('center',k,CENTER_NAME[k])}，${def.has(k)?'有定義':'開放'}</small>${CENTER_TXT[k][def.has(k)?0:1]}</div></div>`).join('')}
+   <h4>通道</h4>${hd.chans.map(ch=>{const k=ch.join('-');return `<div class="line x"><span class="dot"></span><div><small>${k}，${CENTER_NAME[MX.centerOf(ch[0])]} ↔ ${CENTER_NAME[MX.centerOf(ch[1])]}</small>${RF('channel',k,CH_NAME[k]+'通道')}：${CH_DESC[k]}</div></div>`;}).join('')}
    <h4>所有閘門</h4><p class="small muted">深色是個性（意識到的自己），淺色是設計（身體裡的自己）。</p>
    <div class="gates">${gl(hd.pers,'gp')}</div><div class="gates">${gl(hd.des,'gd')}</div>
   </details>
