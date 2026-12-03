@@ -252,3 +252,4 @@ form.contact .btn:disabled { opacity: .6; cursor: wait; }
 /* 後台：自訂縮圖與隱藏空白欄位 */
 [hidden] { display: none !important; }
 .thumb.img { background-color: #EFE2D3; background-size: cover; background-position: center; }
+.thumb.meow { background: radial-gradient(circle at 30% 82%, #F4E3CF 0 11%, transparent 11.5%), radial-gradient(circle at 52% 80%, #C9C3D6 0 13%, transparent 13.5%), radial-gradient(circle at 73% 83%, #E9B48A 0 10%, transparent 10.5%), radial-gradient(circle at 42% 62%, #F6C453 0 9%, transparent 9.5%), radial-gradient(circle at 62% 60%, #FBF4EC 0 8%, transparent 8.5%), radial-gradient(ellipse 34% 46% at 50% 66%, rgba(251,244,236,.16) 0 98%, transparent 100%), radial-gradient(circle at 78% 22%, rgba(246,196,83,.55) 0 4%, transparent 4.5%), linear-gradient(170deg, #2C2F52, #5B4E73); }

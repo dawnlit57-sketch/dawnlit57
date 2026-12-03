@@ -14,7 +14,7 @@ const DAWNLIT_SHEET = {
   const CAT = { "與人連結": "connect", "冥想": "calm", "小遊戲": "game", "視覺實驗": "visual" };
   const THUMB = {
     "說明書": "manual", "星空": "tarot", "塔羅": "tarot", "海": "sea", "樹": "tree",
-    "麥田": "fartree", "遠方的樹": "fartree", "泡泡": "bubble", "動態": "motion"
+    "麥田": "fartree", "遠方的樹": "fartree", "泡泡": "bubble", "動態": "motion", "貓罐": "meow"
   };
 
   function esc(s) {
