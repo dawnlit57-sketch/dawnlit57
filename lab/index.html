@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-root="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>創意實驗｜卯點 Dawnlit</title>
-  <meta name="description" content="卯點的創意實驗：一邊生活一邊做出來的小工具、冥想頁面和小遊戲。">
+  <meta name="description" content="卯點的創意實驗：一邊生活一邊做出來的小工具、冥想頁面和小遊戲">
   <meta property="og:title" content="創意實驗｜卯點 Dawnlit">
   <meta property="og:image" content="../assets/og.jpg">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -27,8 +27,8 @@
     <header class="page-head">
       <svg class="stars" aria-hidden="true"></svg>
       <p class="label">CREATIVE LAB</p>
-      <h1>創意實驗</h1>
-      <p>一邊生活，一邊做出來的小東西。有些還在長大，玩了有想法，歡迎告訴我。</p>
+      <h1 data-k="lab_title">創意實驗</h1>
+      <p data-k="lab_intro">一邊生活，一邊做出來的小東西<br>有些還在長大，玩了有想法，歡迎告訴我</p>
     </header>
 
     <main class="page-body">
@@ -46,7 +46,7 @@
           <div class="card-body">
             <span class="tag">與人連結</span>
             <h3>人類使用說明書</h3>
-            <p>把星盤、八字、人類圖放在一起看，看看自己，也看看你和身邊的人怎麼相處。</p>
+            <p>把星盤、八字、人類圖放在一起看，看看自己，也看看你和身邊的人怎麼相處</p>
             <div class="card-actions"><a class="btn" href="../human-manual/">開始</a><a class="feedback" href="../contact/?about=人類使用說明書#form">回饋與問題回報</a></div>
           </div>
         </article>
@@ -55,7 +55,7 @@
           <div class="card-body">
             <span class="tag">與人連結</span>
             <h3>星夜塔羅</h3>
-            <p>抽一張牌，換個角度看看今天。</p>
+            <p>抽一張牌，換個角度看看今天</p>
             <div class="card-actions"><a class="btn" href="../tarot/">開始</a><a class="feedback" href="../contact/?about=星夜塔羅#form">回饋與問題回報</a></div>
           </div>
         </article>
@@ -64,7 +64,7 @@
           <div class="card-body">
             <span class="tag">冥想</span>
             <h3>看海</h3>
-            <p>什麼都不用做，看一會兒海。也可以開著小船出海，看日出日落。</p>
+            <p>什麼都不用做，看一會兒海，也可以開著小船出海，看日出日落</p>
             <div class="card-actions"><a class="btn" href="../sea/">開始</a><a class="feedback" href="../contact/?about=看海#form">回饋與問題回報</a></div>
           </div>
         </article>
@@ -73,7 +73,7 @@
           <div class="card-body">
             <span class="tag">冥想</span>
             <h3>遠方的樹</h3>
-            <p>在一片麥田裡，遠遠看著一棵樹，讓風吹一會兒。</p>
+            <p>在一片麥田裡，遠遠看著一棵樹，讓風吹一會兒</p>
             <div class="card-actions"><a class="btn" href="../far-tree/">開始</a><a class="feedback" href="../contact/?about=遠方的樹#form">回饋與問題回報</a></div>
           </div>
         </article>
@@ -82,7 +82,7 @@
           <div class="card-body">
             <span class="tag">小遊戲</span>
             <h3>啵啵泡泡</h3>
-            <p>瞄準、發射，讓同色的泡泡一起啵掉。</p>
+            <p>瞄準、發射，讓同色的泡泡一起啵掉</p>
             <div class="card-actions"><a class="btn" href="../bubble/">開始</a><a class="feedback" href="../contact/?about=啵啵泡泡#form">回饋與問題回報</a></div>
           </div>
         </article>
@@ -91,33 +91,33 @@
           <div class="card-body">
             <span class="tag">視覺實驗</span>
             <h3>Claude Motion Lab</h3>
-            <p>87 種網頁動態效果與寫法，一頁慢慢逛。</p>
+            <p>87 種網頁動態效果與寫法，一頁慢慢逛</p>
             <div class="card-actions"><a class="btn" href="../motion-lab/">開始</a><a class="feedback" href="../contact/?about=Claude Motion Lab#form">回饋與問題回報</a></div>
           </div>
         </article>
       </div>
 
-      <p class="empty" id="lab-empty">這個分類還在準備，下次見。</p>
+      <p class="empty" id="lab-empty" data-k="lab_empty">這個分類還在準備，下次見</p>
     </main>
 
     <footer class="footer">
-      <span>© 2026 卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></span>
+      <span>© 2026-2027 卯點 DAWNLiT</span>
       <a href="https://www.instagram.com/dawnlit57/" target="_blank" rel="noopener">Instagram @dawnlit57</a>
     </footer>
   </div>
 
   <script src="../assets/site.js"></script>
+  <script src="../assets/content.js"></script>
   <script>
     // 分類篩選
     const tabs = document.querySelectorAll(".tab");
-    const cards = document.querySelectorAll("#lab-grid .card");
-    const empty = document.getElementById("lab-empty");
+        const empty = document.getElementById("lab-empty");
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         tabs.forEach((t) => t.classList.toggle("active", t === tab));
         const f = tab.dataset.filter;
         let shown = 0;
-        cards.forEach((c) => {
+        document.querySelectorAll("#lab-grid .card").forEach((c) => {
           const show = f === "all" || c.dataset.cat === f;
           c.style.display = show ? "" : "none";
           if (show) shown++;

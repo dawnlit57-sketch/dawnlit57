@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>啵啵泡泡｜卯點 Dawnlit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@300&family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful, candy-bright, cozy night arcade
    IDEA: a little tabletop arcade cabinet glowing at night, with a prize counter
@@ -15,8 +15,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#e9e4ff,#0f0d22);--ink:light-dark(#241c4f,#efeaff);--cab:#1d1940;--cab2:#2b2560;--acc:#ffd34d;--soft:light-dark(#5b5196,#a9a1d8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fredoka","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 24px}
-.wrap{width:min(100%,(100svh - 220px)*0.6667 + 28px,488px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fredoka","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 24px}
+.wrap{width:min(100%,(100dvh - 260px)*0.6667 + 28px,488px)}
 @media(max-width:600px){.wrap{width:100%}}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 h1{margin:0;font:900 clamp(26px,6vw,34px)/1.05 "Noto Sans TC",sans-serif;letter-spacing:.02em}
@@ -85,14 +85,17 @@ button:disabled{opacity:.4;cursor:default}
 .cbox img{width:64px;height:64px}.cbox p{margin:6px 0 14px;font-size:16px}.crow{display:flex;gap:8px;justify-content:center}.crow button{flex:1}
 .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
+.cr{margin:28px auto 4px;text-align:center;font:300 12px/1.6 "Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.08em;color:var(--ink);opacity:.6;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.cr button{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.cr button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.log{margin:6px auto 0;max-width:420px;text-align:left;font-size:12px;letter-spacing:.04em;padding:0 8px}
+.log[hidden]{display:none}.log li{margin:2px 0}.log b{font-weight:400;margin-right:6px}
+@media(max-width:379px){.cr .sep{display:none}.cr .ver{display:block}}
 .sync{font-size:13px;color:#b9b2e6;text-align:center;margin-top:8px}
 </style>
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/toolbar.css">
-<style>body{padding-top:calc(60px + env(safe-area-inset-top,0px))!important}.wrap{width:min(100%,(100svh - 266px)*0.6667 + 28px,488px)}</style>
+<script src="../assets/brand.js" defer></script>
 </head>
 <body>
-<div class="dl-bar" role="navigation" aria-label="卯點"><a class="dl-back" href="../lab/">← 創意實驗</a><a class="dl-brand" href="../"><svg class="mark" viewBox="18 28 115 88" aria-hidden="true"><path class="mk-dot" d="M127.1,30.58c-1.98,0-3.58,1.6-3.58,3.58s1.6,3.58,3.58,3.58,3.58-1.6,3.58-3.58-1.6-3.58-3.58-3.58Z"/><path d="M117.98,40.32h-22.31c-6.2,0-11.09,1.8-14.5,5.34-5.07,5.25-4.88,12.38-4.87,12.59v52.55c0,1.4,1.13,2.52,2.52,2.52s2.52-1.13,2.52-2.52v-52.63c0-.05-.1-5.36,3.49-9.04,2.43-2.49,6.08-3.76,10.84-3.76h19.71c-.29,5.01-1.75,16.45-8.84,22.91-4.17,3.79-9.78,5.3-16.7,4.48-1.38-.17-2.64.83-2.81,2.21-.17,1.39.83,2.64,2.21,2.81,8.45,1,15.39-.94,20.69-5.76,10.91-9.93,10.58-28.44,10.56-29.23-.03-1.37-1.15-2.46-2.52-2.46Z"/><path d="M60.93,59.81c-3.42-3.54-8.3-5.34-14.5-5.34h-22.31c-1.37,0-2.49,1.09-2.52,2.46-.02.78-.35,19.3,10.56,29.23,5.29,4.82,12.26,6.75,20.69,5.76,1.38-.17,2.37-1.42,2.21-2.81-.17-1.38-1.42-2.38-2.81-2.21-6.9.82-12.52-.68-16.68-4.47-7.08-6.43-8.55-17.9-8.85-22.92h19.71c4.76,0,8.41,1.26,10.83,3.76,3.59,3.68,3.49,8.99,3.49,9.17.08,4.53-.03,17.28-1.54,21.71-1.26,3.72-6.6,7.19-12.99,8.43-8.23,1.61-16.26-.56-22.05-5.78.17-.42.27-.88.27-1.36,0-1.98-1.6-3.58-3.58-3.58s-3.58,1.6-3.58,3.58c0,.81.28,1.54.73,2.14.07.12.11.26.21.37,5.68,6.6,13.84,10.2,22.62,10.2,2.08,0,4.2-.2,6.33-.62,8.34-1.62,14.94-6.24,16.81-11.77,2.06-6.07,1.83-21.67,1.8-23.29.01-.3.2-7.43-4.87-12.68Z"/></svg>卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></a></div>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="st" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol></defs></svg>
 <div class="wrap">
 <header>
@@ -122,6 +125,8 @@ button:disabled{opacity:.4;cursor:default}
     <div class="btns"><button class="ghost" id="mus">音樂：開</button><button class="ghost" id="snd">音效：開</button></div>
   </div>
 </div>
+<footer class="cr"><span>© 2026-2027 卯點 DAWNLiT. All rights reserved.</span><span class="sep"> · </span><span class="ver"><button id="verB" aria-expanded="false" aria-controls="log" title="看更新紀錄">v0.6.2</button></span>
+<ol class="log" id="log" hidden></ol></footer>
 </div>
 <script>
 {
@@ -787,8 +792,31 @@ function draw(dt){
   texts=texts.filter(t=>{t.t+=dt;ctx.globalAlpha=Math.max(0,1-t.t/50);ctx.fillStyle=t.big?'#ffd34d':'#fff';ctx.font=`700 ${t.big?24:18}px Fredoka,"Noto Sans TC",sans-serif`;ctx.textAlign='center';const k=t.t<8?1+(.4*(1-t.t/8)):1;ctx.save();ctx.translate(t.x,t.y-t.t*.8);ctx.scale(k,k);ctx.fillText(t.s,0,0);ctx.restore();ctx.globalAlpha=1;return t.t<50;});
   ctx.restore();
 }
+const showLog=()=>{try{const inf=JSON.parse(document.getElementById('dl-info').textContent);$('verB').textContent='v'+inf.version;
+  const ol=$('log');(inf.history||[]).forEach(h=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent='v'+h.v+' · '+h.date;li.append(b,document.createTextNode(h.note));ol.append(li);});}catch(e){}};
+if(document.getElementById('dl-info'))showLog();else addEventListener('DOMContentLoaded',showLog);
+$('verB').addEventListener('click',()=>{const l=$('log');l.hidden=!l.hidden;$('verB').setAttribute('aria-expanded',String(!l.hidden));});
 setup(S.level);mainMenu();requestAnimationFrame(frame);
 }
 </script>
-<footer class="dl-foot">© 2026 <a href="../">卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></a>. All rights reserved.</footer></body>
+<script type="application/json" id="dl-info">
+{
+  "name": "啵啵泡泡",
+  "version": "0.6.2",
+  "updated": "2026-12-03",
+  "summary": "會動、會叫的表情泡泡龍：瞄準發射湊三消，闖章節關卡、打魔王、用星星收集表情貼圖。",
+  "history": [
+    { "v": "0.6.2", "date": "2026-12-03", "note": "頁尾加入版權與版號，點版號可看更新紀錄；移除品牌列引用" },
+    { "v": "0.6.1", "date": "2026-12-03", "note": "加入卯點品牌列與版本資訊" },
+    { "v": "0.6.0", "date": "2026-12-02", "note": "表情貼圖改為每個顏色各自購買，暫停鍵移到遊戲畫面上方" },
+    { "v": "0.5.0", "date": "2026-12-02", "note": "難度改為章節制循環，新增章節音樂、難關、購買確認與過關音樂" },
+    { "v": "0.4.0", "date": "2026-12-01", "note": "BOSS 改為血量制，新增會動與隨機表情包、商店音樂、眨眼與動物叫聲" },
+    { "v": "0.3.1", "date": "2026-11-30", "note": "修正存檔位置提示" },
+    { "v": "0.3.0", "date": "2026-11-25", "note": "新增關卡存檔、星星商店、表情貼圖與道具" },
+    { "v": "0.2.0", "date": "2026-11-25", "note": "新增彈性手感、背景音樂、限時與 BOSS 關" },
+    { "v": "0.1.0", "date": "2026-11-24", "note": "第一版上線" }
+  ]
+}
+</script>
+</body>
 </html>

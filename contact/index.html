@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-root="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>與我聯繫｜卯點 Dawnlit</title>
-  <meta name="description" content="想聊聊、有回饋，或發現哪裡怪怪的，都歡迎留言給卯點。">
+  <meta name="description" content="想聊聊、有回饋，或發現哪裡怪怪的，都歡迎留言給卯點">
   <meta property="og:title" content="與我聯繫｜卯點 Dawnlit">
   <meta property="og:image" content="../assets/og.jpg">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -28,7 +28,7 @@
       <svg class="stars" aria-hidden="true"></svg>
       <p class="label">CONTACT</p>
       <h1>與我聯繫</h1>
-      <p>想聊聊、玩完有想法，或發現哪裡怪怪的，都歡迎告訴我。每一則我都會看。</p>
+      <p>想聊聊、玩完有想法，或發現哪裡怪怪的，都歡迎告訴我<br>每一則我都會看</p>
     </header>
 
     <main class="page-body">
@@ -73,7 +73,7 @@
             <input type="email" name="email" autocomplete="email">
           </label>
           <label>想說的話
-            <textarea name="message" required placeholder="哪裡好玩、哪裡看不懂、在什麼手機上壞掉了，都可以寫。"></textarea>
+            <textarea name="message" required placeholder="哪裡好玩、哪裡看不懂、在什麼手機上壞掉了，都可以寫"></textarea>
           </label>
           <button class="btn" type="submit" id="sendBtn">送出</button>
           <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
@@ -82,12 +82,13 @@
     </main>
 
     <footer class="footer">
-      <span>© 2026 卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></span>
+      <span>© 2026-2027 卯點 DAWNLiT</span>
       <a href="https://www.instagram.com/dawnlit57/" target="_blank" rel="noopener">Instagram @dawnlit57</a>
     </footer>
   </div>
 
   <script src="../assets/site.js"></script>
+  <script src="../assets/content.js"></script>
   <script>
     // 從作品卡片點「回饋」進來時，自動選好是哪個作品
     const about = new URLSearchParams(location.search).get("about");
@@ -109,7 +110,7 @@
         await fetch(FORM_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
         location.href = "thanks/";
       } catch (err) {
-        msg.textContent = "送出時好像出了點問題，可以稍後再試，或直接寄信到 dawnlit57@gmail.com。";
+        msg.textContent = "送出時好像出了點問題，可以稍後再試，或直接寄信到 dawnlit57@gmail.com";
         btn.disabled = false; btn.textContent = "送出";
       }
     });

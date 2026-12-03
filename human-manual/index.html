@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>人類使用說明書</title>
+<title>人類使用說明書｜卯點 Dawnlit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@300&family=Huninn&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EDF0F7;--paper:#FBFCFF;--ink:#2B3052;--muted:#6B7194;--line:#DCE0EE;--lilac:#8A79D4;--lilac-soft:#E9E4FA;--mint:#4FA88F;--mint-soft:#DDF2EC;--peach:#D9805F;--peach-soft:#FBE6DC;--star:#E8C35A;color-scheme:light;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1E31;--paper:#252943;--ink:#ECEDF7;--muted:#A5AACB;--line:#383D5E;--lilac:#B3A6EE;--lilac-soft:#37335C;--mint:#86D3BE;--mint-soft:#203F39;--peach:#F2AE93;--peach-soft:#47302C;--star:#F0D27E;color-scheme:dark;}}
 :root[data-theme="dark"]{--bg:#1B1E31;--paper:#252943;--ink:#ECEDF7;--muted:#A5AACB;--line:#383D5E;--lilac:#B3A6EE;--lilac-soft:#37335C;--mint:#86D3BE;--mint-soft:#203F39;--peach:#F2AE93;--peach-soft:#47302C;--star:#F0D27E;color-scheme:dark;}
-html{scroll-padding-top:env(safe-area-inset-top,0px);}
+html{scroll-padding-top:calc(max(var(--dl-bar-h,0px),env(safe-area-inset-top,0px)) + 64px);}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%;
  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);}
+body::before{content:"";position:fixed;inset:0 0 auto;top:var(--dl-bar-h,0px);height:max(0px,calc(env(safe-area-inset-top,0px) - var(--dl-bar-h,0px)));z-index:10;background:var(--bg);}
 header{max-width:560px;margin:0 auto;padding:18px 18px 6px;display:flex;align-items:center;gap:10px}
 header svg{width:30px;height:30px;flex:none}
 header h1{font-size:22px;margin:0;letter-spacing:.06em;font-weight:400}
@@ -29,7 +29,7 @@ small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);margin:0 -14px 6px;padding:8px 16px 10px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:max(var(--dl-bar-h,0px),env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0 -14px 6px;padding:8px 16px 10px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
 .chips::-webkit-scrollbar{display:none}
 .chip.on{font-size:17px;padding:6px 16px;box-shadow:0 0 0 2px var(--lilac-soft)}
 .chip{flex:none;display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px}
@@ -77,7 +77,7 @@ button{cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:3px 4px;border-bottom:1px solid var(--line)}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
 .pillars div{background:var(--lilac-soft);border-radius:12px;padding:6px 0}.pillars b{font-weight:400;font-size:22px;line-height:1.3;display:block}
-.picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:4;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;top:max(var(--dl-bar-h,0px),env(safe-area-inset-top,0px));z-index:4;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
 label{display:block;font-size:13.5px;color:var(--muted)}
 select,input{display:block;width:100%;margin-top:4px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px;color:var(--ink)}
 .match{text-align:center}
@@ -129,8 +129,8 @@ nav a.on{color:var(--ink);background:var(--lilac-soft)}
 .rate button{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:2px 11px;font-size:14px}
 .rate button.on{background:var(--lilac);border-color:var(--lilac);color:var(--paper)}
 .sharebtn{margin-top:12px}
-.ov{position:fixed;inset:0;background:rgba(20,22,40,.72);z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
-.ovin{text-align:center;max-height:100%;overflow:auto}.ovin img{max-width:100%;max-height:70vh;border-radius:14px}.ovin p{color:#fff;margin:10px 0}
+.ov{position:fixed;inset:0;top:var(--dl-bar-h,0px);background:rgba(20,22,40,.72);z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.ovin{text-align:center;max-height:100%;overflow:auto}.ovin img{max-width:100%;max-height:calc((100dvh - var(--dl-bar-h,0px)) * .7);border-radius:14px}.ovin p{color:#fff;margin:10px 0}
 .seg{display:flex;gap:6px}.seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg span{display:block;padding:5px 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-size:15px}
 .seg input:checked+span{background:var(--lilac-soft);border-color:var(--lilac)}.seg input:focus-visible+span{outline:2px solid var(--lilac)}
@@ -163,7 +163,7 @@ nav a{font-size:14.5px}
 .toneseg button:first-child{border-radius:999px 0 0 999px;border-right:0}.toneseg button:last-child{border-radius:0 999px 999px 0}
 .toneseg button.on{background:var(--lilac-soft);border-color:var(--lilac);color:var(--ink)}
 .toneseg button.on+button{border-left-color:var(--lilac)}
-.tour{position:fixed;inset:0;z-index:40;background:rgba(27,30,49,.55);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.tour{position:fixed;inset:0;top:var(--dl-bar-h,0px);z-index:40;background:rgba(27,30,49,.55);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .tour-in{background:var(--paper);border-radius:6px 26px 26px 26px;max-width:380px;width:100%;max-height:100%;overflow:auto;padding:16px 18px 14px;border:1.5px solid var(--lilac);box-shadow:6px 6px 0 var(--lilac-soft)}
 .tour-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .tour-dots{display:flex;gap:6px}.tour-dots i{width:7px;height:7px;border-radius:9px;background:var(--line)}.tour-dots i.on{width:20px;background:var(--lilac)}
@@ -178,8 +178,8 @@ nav a{font-size:14.5px}
 @media (prefers-reduced-motion:no-preference){.tour-in{animation:pop .35s ease-out}}
 .ref{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--lilac);text-decoration-thickness:1.5px;text-underline-offset:3px;line-height:inherit;letter-spacing:inherit}
 .ref:hover{color:var(--lilac)}
-.sheet{position:fixed;inset:0;z-index:35;background:rgba(27,30,49,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet-in{background:var(--paper);width:100%;max-width:560px;max-height:82vh;border-radius:24px 24px 0 0;border-top:1.5px solid var(--lilac);display:flex;flex-direction:column;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.sheet{position:fixed;inset:0;top:var(--dl-bar-h,0px);z-index:35;background:rgba(27,30,49,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--paper);width:100%;max-width:560px;max-height:calc((100dvh - var(--dl-bar-h,0px)) * .82);border-radius:24px 24px 0 0;border-top:1.5px solid var(--lilac);display:flex;flex-direction:column;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 .sheet-in:focus{outline:none}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;padding:0 18px 8px}
 .sheet-head b{font-weight:400;font-size:18px;color:var(--lilac)}
@@ -196,19 +196,32 @@ nav a{font-size:14.5px}
 .sitem.sel+.sitem{border-top-color:transparent}
 .fl{display:inline-block;min-width:4.5em;font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.sheet-in{animation:sheetup .25s ease-out}@keyframes sheetup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}}
+main{padding-bottom:24px}
+.foot{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.ver{border:0;background:none;color:var(--line);font-size:11px;padding:6px 8px;margin-top:2px;letter-spacing:.04em}
+.ver:hover,.ver:focus-visible{color:var(--muted)}
+.verstory{background:var(--lilac-soft);border-radius:14px;padding:10px 14px;margin:2px 0 8px}.verstory p{margin:2px 0 0;font-size:14.5px}
+.veritem{padding:10px 0;border-top:1px solid var(--line)}.verstory+.veritem{border-top:0}
+.verh{display:flex;align-items:baseline;gap:8px}.verh b{font-weight:400;color:var(--lilac)}.verh span{flex:1}.verh small{display:inline}
+.veritem.now .verh b::after{content:"目前版本";font-size:11px;margin-left:6px;background:var(--lilac);color:var(--paper);border-radius:6px;padding:0 6px;vertical-align:2px}
+.veritem ul{margin:4px 0 0;padding-left:1.2em;font-size:14px}.veritem li{margin:2px 0}
 .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
 @media (prefers-reduced-motion:no-preference){.note{animation:pop .5s ease-out}@keyframes pop{from{transform:translateY(8px) rotate(-.6deg);opacity:0}to{transform:none;opacity:1}}}
+.foot{padding-bottom:0}
+.dl-copy{font-family:"Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;font-weight:300;font-size:12px;letter-spacing:.08em;line-height:1.7;color:var(--ink);opacity:.6;text-align:center;max-width:560px;margin:28px auto 0;padding:0 16px calc(84px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+.dl-ver{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.dl-ver:focus-visible{outline:2px solid var(--lilac);outline-offset:2px}
+@media (max-width:379px){.dl-copy{padding-left:6px;padding-right:6px}.dl-sep{display:none}.dl-ver{display:block;margin:2px auto 0}}
+@media (max-width:340px){.dl-copy{font-size:11px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/toolbar.css">
-<style>body{padding-top:calc(46px + env(safe-area-inset-top,0px))}.chips,.picker{top:calc(46px + env(safe-area-inset-top,0px))!important}</style>
+<script src="../assets/brand.js" defer></script>
 </head>
 <body>
-<div class="dl-bar" role="navigation" aria-label="卯點"><a class="dl-back" href="../lab/">← 創意實驗</a><a class="dl-brand" href="../"><svg class="mark" viewBox="18 28 115 88" aria-hidden="true"><path class="mk-dot" d="M127.1,30.58c-1.98,0-3.58,1.6-3.58,3.58s1.6,3.58,3.58,3.58,3.58-1.6,3.58-3.58-1.6-3.58-3.58-3.58Z"/><path d="M117.98,40.32h-22.31c-6.2,0-11.09,1.8-14.5,5.34-5.07,5.25-4.88,12.38-4.87,12.59v52.55c0,1.4,1.13,2.52,2.52,2.52s2.52-1.13,2.52-2.52v-52.63c0-.05-.1-5.36,3.49-9.04,2.43-2.49,6.08-3.76,10.84-3.76h19.71c-.29,5.01-1.75,16.45-8.84,22.91-4.17,3.79-9.78,5.3-16.7,4.48-1.38-.17-2.64.83-2.81,2.21-.17,1.39.83,2.64,2.21,2.81,8.45,1,15.39-.94,20.69-5.76,10.91-9.93,10.58-28.44,10.56-29.23-.03-1.37-1.15-2.46-2.52-2.46Z"/><path d="M60.93,59.81c-3.42-3.54-8.3-5.34-14.5-5.34h-22.31c-1.37,0-2.49,1.09-2.52,2.46-.02.78-.35,19.3,10.56,29.23,5.29,4.82,12.26,6.75,20.69,5.76,1.38-.17,2.37-1.42,2.21-2.81-.17-1.38-1.42-2.38-2.81-2.21-6.9.82-12.52-.68-16.68-4.47-7.08-6.43-8.55-17.9-8.85-22.92h19.71c4.76,0,8.41,1.26,10.83,3.76,3.59,3.68,3.49,8.99,3.49,9.17.08,4.53-.03,17.28-1.54,21.71-1.26,3.72-6.6,7.19-12.99,8.43-8.23,1.61-16.26-.56-22.05-5.78.17-.42.27-.88.27-1.36,0-1.98-1.6-3.58-3.58-3.58s-3.58,1.6-3.58,3.58c0,.81.28,1.54.73,2.14.07.12.11.26.21.37,5.68,6.6,13.84,10.2,22.62,10.2,2.08,0,4.2-.2,6.33-.62,8.34-1.62,14.94-6.24,16.81-11.77,2.06-6.07,1.83-21.67,1.8-23.29.01-.3.2-7.43-4.87-12.68Z"/></svg>卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></a></div>
 <header><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.2 8.3L28 12l-6.9 5.4L23.5 26 16 21.1 8.5 26l2.4-8.6L4 12l8.8-.7z" fill="var(--star)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/></svg><h1>人類使用說明書</h1></header>
 <main id="app"></main>
 <p class="foot">內容僅供娛樂與自我覺察參考<br><button class="linkbtn" data-tour-open>使用導覽</button></p>
+<p class="dl-copy"><span>© 2026-2027 卯點 DAWNLiT. All rights reserved.</span><span class="dl-sep"> · </span><button class="dl-ver" data-ver aria-label="查看更新紀錄">v1.0.1</button></p>
 <nav><a href="#today">今日</a><a href="#manual">說明書</a><a href="#match">合盤</a><a href="#gua">問卦</a><a href="#people">同學</a></nav>
 <script>
 (function(root){
@@ -710,6 +723,14 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-sheet-close]'))
   const r=e.target.closest('[data-ref]');if(!r)return;e.preventDefault();const i=r.dataset.ref.indexOf('|');openDict(r.dataset.ref.slice(0,i),r.dataset.ref.slice(i+1));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet'))closeDict();});
 
+function verInfo(){try{return JSON.parse(document.getElementById('dl-info').textContent);}catch(e){return {version:'',history:[]};}}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-ver]');const v=verInfo().version;if(b&&v)b.textContent='v'+v;});
+const VER_STORY="這個工具從一個好奇開始：星盤、八字、人類圖，看到的明明是同一個人，為什麼有些地方說一樣、有些地方各說各話？與其在不同 App 之間來回對照，不如把它們放在同一頁，用白話翻譯。之後邊用邊改，大部分功能都來自實際使用時冒出的念頭：想知道哪套最準，就有了對答案；想跟朋友比，就有了合盤；看不懂術語，就有了小辭典。";
+function openVer(){let o=document.getElementById('sheet');if(!o){o=document.createElement('div');o.id='sheet';o.className='sheet';document.body.appendChild(o);document.body.style.overflow='hidden';}
+  o.innerHTML=`<div class="sheet-in" role="dialog" aria-modal="true" aria-label="版本說明" tabindex="-1"><div class="sheet-head"><b>版本說明</b><button class="sheet-x" data-sheet-close aria-label="關閉">✕</button></div>
+   <div class="sheet-body"><div class="verstory"><small>開發歷程</small><p>${VER_STORY}</p></div>${verInfo().history.map((h,i)=>`<div class="veritem${i?'':' now'}"><div class="verh"><b>v${h.v}</b><span>${h.note}</span><small>${h.date.replace(/-/g,'/')}</small></div></div>`).join('')}</div></div>`;
+  o.querySelector('.sheet-in').focus({preventScroll:true});}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ver]'))openVer();});
 const KEY='mx-classroom-v1';
 const DEFAULT={people:[],me:null,sel:null,ma:null,mb:null};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||DEFAULT;}catch(e){S=DEFAULT;}
@@ -935,4 +956,66 @@ async function shareCard(){if(!LASTM)return;const {a,b,r}=LASTM;try{await docume
   x.font=F(24);x.fillStyle='#A5AACB';x.fillText('僅供娛樂與自我覺察參考',W/2,H-100);
   const url=cv.toDataURL('image/png');const ov=document.createElement('div');ov.id='ov';ov.className='ov';
   ov.innerHTML='<div class="ovin"><img src="'+url+'" alt="合盤分享圖卡"><p>長按圖片可以儲存或分享</p><button class="btn" data-closeov>關閉</button></div>';document.body.appendChild(ov);}
-</script><footer class="dl-foot has-nav">© 2026 <a href="../">卯點 <span class="wm">DAWNL<span class="i">ı<span class="dot"></span></span>T</span></a>. All rights reserved.</footer></body></html>
+</script><script type="application/json" id="dl-info">
+{
+  "name": "人類使用說明書",
+  "version": "1.0.1",
+  "updated": "2026-12-03",
+  "summary": "用白話對照星盤、八字、人類圖和靈數，看懂自己，也看懂你和朋友怎麼相處。",
+  "history": [
+    {
+      "v": "1.0.1",
+      "date": "2026-12-03",
+      "note": "加上卯點版權與版號，點版號可看更新紀錄"
+    },
+    {
+      "v": "1.0.0",
+      "date": "2026-12-03",
+      "note": "正式上線，加上卯點品牌列"
+    },
+    {
+      "v": "0.5.1",
+      "date": "2026-12-02",
+      "note": "新增版本說明，修正頁尾被導覽列遮住"
+    },
+    {
+      "v": "0.5.0",
+      "date": "2026-12-01",
+      "note": "新增新手導覽與小辭典，點虛線詞就能查意思"
+    },
+    {
+      "v": "0.4.1",
+      "date": "2026-11-27",
+      "note": "切換人物時保留展開的區塊，語氣切換移到今日與合盤"
+    },
+    {
+      "v": "0.4.0",
+      "date": "2026-11-27",
+      "note": "加入靈數、傳統黃曆與梅花易數問卦"
+    },
+    {
+      "v": "0.3.1",
+      "date": "2026-11-05",
+      "note": "人物列固定置頂，悄悄話依十神變化，改成空白開始使用"
+    },
+    {
+      "v": "0.3.0",
+      "date": "2026-11-05",
+      "note": "新增對答案、分享圖卡、流年大運、語氣切換與備份還原"
+    },
+    {
+      "v": "0.2.0",
+      "date": "2026-11-04",
+      "note": "新增完整檔案頁"
+    },
+    {
+      "v": "0.1.0",
+      "date": "2026-11-04",
+      "note": "第一版上線：星盤、八字、人類圖自動排盤與合盤"
+    }
+  ]
+}
+</script>
+</body></html>
+
+</body></html>

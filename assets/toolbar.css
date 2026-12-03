@@ -46,3 +46,37 @@
 .dl-bar .mark { height: 24px; width: auto; flex: none; align-self: center; fill: currentColor; }
 .dl-bar .mark .mk-dot { fill: #F6C453; }
 .dl-bar .dl-brand { align-items: center; gap: 8px; }
+
+/* brand.js：自動品牌列 */
+.dl-spacer { display: block; flex: none; width: 100%; height: var(--dl-bar-h, 46px); }
+.dl-bar .dl-right { display: inline-flex; align-items: center; gap: 8px; }
+.dl-ver {
+  appearance: none; background: none; border: 0; padding: 2px 4px; margin: 0;
+  font: inherit; font-size: 11px; letter-spacing: .06em; color: inherit; opacity: .55; cursor: pointer;
+}
+.dl-ver:hover { opacity: 1; }
+.dl-foot .dl-ver { font-size: 11px; }
+.dl-modal {
+  position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(30, 38, 64, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  font-family: "Chiron GoRound TC", "Noto Sans TC", "PingFang TC", sans-serif;
+}
+.dl-card {
+  position: relative; width: min(420px, 100%); max-height: 80vh; overflow: auto;
+  background: #FBF4EC; color: #2B2A36; border-radius: 18px; padding: 24px 22px 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .3); text-align: left; font-weight: 400;
+}
+.dl-card h3 { margin: 0 32px 4px 0; font-size: 18px; font-weight: 400; }
+.dl-card .dl-meta { font-size: 12px; color: #6F6878; letter-spacing: .04em; }
+.dl-card .dl-sum { margin: 14px 0 0; font-size: 14px; line-height: 1.7; }
+.dl-card .dl-h { margin: 18px 0 6px; font-size: 12px; color: #D98A62; letter-spacing: .12em; }
+.dl-card ol { list-style: none; margin: 0; padding: 0; }
+.dl-card li { padding: 10px 0; border-top: 1px solid rgba(43, 42, 54, .1); font-size: 13px; }
+.dl-card li b { font-weight: 400; color: #1E2640; margin-right: 8px; }
+.dl-card li span { color: #6F6878; font-size: 12px; }
+.dl-card li p { margin: 4px 0 0; line-height: 1.6; }
+.dl-x {
+  position: absolute; right: 12px; top: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: transparent; font-size: 22px; line-height: 1; color: #6F6878; cursor: pointer;
+}
+.dl-x:hover { background: rgba(43, 42, 54, .08); }

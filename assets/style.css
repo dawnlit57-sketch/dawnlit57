@@ -248,3 +248,7 @@ form.contact .btn:disabled { opacity: .6; cursor: wait; }
 .mark .mk-dot { fill: var(--dot); }
 .brand { align-items: center; gap: 10px; }
 .brand .mark { height: 1.9em; margin-right: -2px; }
+
+/* 後台：自訂縮圖與隱藏空白欄位 */
+[hidden] { display: none !important; }
+.thumb.img { background-color: #EFE2D3; background-size: cover; background-position: center; }
