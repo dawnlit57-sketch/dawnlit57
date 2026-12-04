@@ -95,7 +95,7 @@ details.log li{margin:6px 0 0 16px;color:#7a6157;line-height:1.5}
 details.log li b{color:#6b4f45}
 .credit{position:absolute;left:12px;right:12px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2;pointer-events:none;font-family:"Chiron GoRound TC","Noto Sans TC","PingFang TC",sans-serif;font-weight:300;font-size:12px;letter-spacing:.08em;line-height:1.5;color:#2B2A36;opacity:.6;text-align:center}
 .credit .ver{white-space:nowrap}
-body[data-scene=dawn] .credit,body[data-scene=starry] .credit,body[data-scene=basket] .credit{color:#FBF4EC}
+body[data-scene=starry] .credit,body[data-scene=basket] .credit{color:#FBF4EC}
 @media (max-width:379px){.credit .sep{display:none}.credit .ver{display:block}}
 #toast{position:absolute;left:50%;top:40%;max-width:calc(100% - 32px);white-space:normal;text-align:center;transform:translateX(-50%);z-index:6;padding:8px 16px;border-radius:999px;background:rgba(255,250,244,.95);border:1px solid var(--line);font-size:13px;color:#6b4f45;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 #toast.show{opacity:1}
@@ -182,8 +182,9 @@ const cv=$('cv'),stage=$('stage');let ctx=cv.getContext('2d');
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- version ---------- */
-const VERSION='0.5.2';
+const VERSION='0.5.3';
 const CHANGELOG=[
+  ['0.5.3','黎明場景的版權文字改成深色，淺色雲底上也看得清楚'],
   ['0.5.2','購物袋提把、貓薄荷葉梗去背修乾淨；「換一隻」圖示縮小；雲朵罐口左右對稱；黎明太陽、星空月亮換成水彩圖；「下一隻」改為 NEXT'],
   ['0.5.1','道具、商店、小魚乾、蝴蝶結與皇冠換成水彩手繪圖示；「午睡枕」改名「小睡墊」'],
   ['0.5.0','罐子變短、下方留出空間；虛線改為「貓咪緊張線」，貓咪溢出瓶口才算結束；新增第二首音樂「午後華爾滋」，隨機切換，選單可手動換歌'],
